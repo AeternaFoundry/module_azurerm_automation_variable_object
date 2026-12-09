@@ -7,5 +7,15 @@ resource "azurerm_automation_variable_object" "automation_variable_objects" {
   description             = each.value.description
   encrypted               = each.value.encrypted
   value                   = each.value.value
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
